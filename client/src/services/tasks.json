@@ -1,0 +1,7 @@
+[
+  {"id":1,"title":"Review lecture notes","priority":"low","done":true,"createdAt":"2026-12-08T08:00:00.000Z","userId":1},
+  {"id":2,"title":"Complete full stack lab","priority":"high","done":false,"createdAt":"2026-12-08T09:00:00.000Z","userId":1},
+  {"id":3,"title":"Prepare for database quiz","priority":"medium","done":false,"createdAt":"2026-12-08T10:00:00.000Z","userId":1},
+  {"id":4,"title":"Read React documentation","priority":"low","done":true,"createdAt":"2026-12-08T11:00:00.000Z","userId":1},
+  {"id":5,"title":"Submit project proposal","priority":"high","done":false,"createdAt":"2026-12-08T12:00:00.000Z","userId":1}
+]

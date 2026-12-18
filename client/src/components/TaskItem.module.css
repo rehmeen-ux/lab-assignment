@@ -1,0 +1,12 @@
+.task { display:grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid #e4eceb; }
+.task:last-child { border-bottom:0; }
+.toggle { display:grid; place-items:center; width:30px; height:30px; border-radius:9px; border:1.5px solid #a9bfbb; background:white; color:#fff; font-size:18px; font-weight:700; padding:0; transition:background .15s; }
+.toggle:hover:not(:disabled) { border-color:#007d72; background:#e0f4ee; }
+.toggle.checked { background:#007d72; border-color:#007d72; }
+.toggle.checked:hover:not(:disabled) { background:#006259; }
+.title { margin:0 0 3px; font-size:1rem; font-weight:650; overflow-wrap:anywhere; }
+.done .title { text-decoration:line-through; color:#78918e; }
+.meta { color:#607b79; font-size:.8rem; margin:0; }
+.trash { color:#a74149; border:1px solid #f1d7d9; padding:6px 10px; font-size:.8rem; border-radius:8px; background:#fff; }
+.trash:hover:not(:disabled) { background:#fff0f1; }
+@media(max-width:520px) { .task { gap:8px; grid-template-columns:auto minmax(0,1fr) auto; } .trash { grid-column:3; } }
