@@ -1,4 +1,6 @@
 import { Task } from './tasks.js';
+import { withLogging, parseId, requireAuth } from './middleware.js';
+import { getToken } from './auth.js';
 
 export class NotFoundError extends Error {
   constructor(message) { super(message); this.name = 'NotFoundError'; }
@@ -56,9 +58,16 @@ export class TaskService {
   constructor(storage, settings) {
     this.storage = storage;
     this.settings = settings;
+    const methods = ['getAll', 'getById', 'add', 'update', 'remove', 'loadSeed', 'tasksOf'];
+    for (const name of methods) {
+      let fn = this[name].bind(this);
+      if (['add', 'update', 'remove'].includes(name)) fn = requireAuth(fn);
+      this[name] = withLogging(fn, name);
+    }
   }
   getAll() { return this.storage.find(); }
   getById(id) {
+    id = parseId(id);
     const task = this.storage.findOneBy('id', id);
     if (!task) throw new NotFoundError('Task ' + id + ' was not found.');
     return task;
@@ -67,10 +76,11 @@ export class TaskService {
     const validation = validateTask(data);
     if (!validation.ok) throw new ValidationError(validation.errors);
     if (this.getAll().length >= this.settings.maxTasks) throw new Error('Maximum of ' + this.settings.maxTasks + ' tasks reached.');
-    const task = new Task(data.title.trim(), data.priority, data.done ?? false, data.userId ?? null);
+    const task = new Task(data.title.trim(), data.priority, data.done ?? false, getToken().userId);
     return this.storage.save(task);
   }
   update(id, data) {
+    id = parseId(id);
     this.getById(id);
     const validation = validateTask(data, true);
     if (!validation.ok) throw new ValidationError(validation.errors);
@@ -81,8 +91,12 @@ export class TaskService {
     return this.storage.update(id, changes);
   }
   remove(id) {
+    id = parseId(id);
     this.getById(id);
     return this.storage.delete(id);
+  }
+  tasksOf(userId) {
+    return this.getAll().filter(task => task.userId === parseId(userId));
   }
   async loadSeed(url = new URL('./tasks.json', import.meta.url)) {
     if (this.getAll().length) return this.getAll();
