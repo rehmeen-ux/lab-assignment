@@ -47,8 +47,8 @@ export default function TaskList() {
       <Link className="btn" to="/add">＋ Add task</Link>
     </div>
     <section className="stats" aria-label="Task statistics">
-      <div className="stat"><span>Total tasks</span><strong>{tasks.length}</strong><span>Across your board</span></div>
-      <div className="stat"><span>Pending</span><strong>{tasks.length - doneCount}</strong><span>Ready to complete</span></div>
+      <div className="stat"><span>Total tasks</span><strong>{tasks.length}</strong></div>
+      <div className="stat"><span>Pending</span><strong>{tasks.length - doneCount}</strong></div>
       <div className="stat"><span>Completed</span><strong>{doneCount}</strong><span>{progress}% complete</span><div className="progress-track" role="progressbar" aria-label="Completion" aria-valuenow={progress} aria-valuemin="0" aria-valuemax="100"><span style={{ width: progress + '%' }} /></div></div>
     </section>
     <Card>

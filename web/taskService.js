@@ -96,7 +96,8 @@ export class TaskService {
     return this.storage.delete(id);
   }
   tasksOf(userId) {
-    return this.getAll().filter(task => task.userId === parseId(userId));
+    const id = parseId(userId);
+    return this.getAll().filter(task => task.userId === id);
   }
   async loadSeed(url = new URL('./tasks.json', import.meta.url)) {
     if (this.getAll().length) return this.getAll();
