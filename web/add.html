@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskBoard | Add Task</title>
+  <link rel="stylesheet" href="assets/bootstrap.min.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><nav class="navbar navbar-expand container" aria-label="Main navigation">
+    <a class="navbar-brand" href="index.html"><span class="brand-mark">✓</span> TaskBoard</a>
+    <ul class="navbar-nav ms-auto flex-wrap"><li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><li class="nav-item"><a class="nav-link active" href="add.html" aria-current="page">Add Task</a></li><li class="nav-item"><a class="nav-link" href="service-test.html">Service Tests</a></li></ul>
+  </nav></header>
+  <main class="container page">
+    <h1>Add a task</h1>
+    <p class="text-secondary">The standalone JavaScript task list (Task 3).</p>
+    <section class="panel">
+      <h2>Task details</h2>
+      <form id="task-form" novalidate>
+        <label for="title" class="form-label">Title</label>
+        <input id="title" name="title" class="form-control" required minlength="3" placeholder="e.g. Revise JavaScript" aria-describedby="title-error title-counter">
+        <div id="title-error" class="error" role="alert"></div>
+        <div id="title-counter" class="counter mb-3">0 characters</div>
+        <label for="priority" class="form-label">Priority</label>
+        <select id="priority" name="priority" class="form-select mb-3"><option value="low">Low</option><option selected value="medium">Medium</option><option value="high">High</option></select>
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </form>
+    </section>
+    <section class="panel"><h2>My tasks</h2><p class="text-secondary">Click a task to toggle completion.</p><ul id="task-list" class="list-unstyled mb-0"></ul></section>
+  </main>
+  <footer class="container site-footer">TaskBoard · JavaScript DOM exercise</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
