@@ -1,7 +1,7 @@
-import { createContext, useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import * as auth from '../services/auth.js';
 
-export const AuthContext = createContext(null);
+import { AuthContext } from './AuthContext';
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() => auth.getToken());
@@ -30,4 +30,4 @@ export function AuthProvider({ children }) {
 
   return <AuthContext.Provider value={{ token, user, login, logout }}>{children}</AuthContext.Provider>;
 }
-export const useAuth = () => useContext(AuthContext);
+

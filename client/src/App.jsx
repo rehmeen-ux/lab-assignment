@@ -8,7 +8,7 @@ import { useAuth } from './context/AuthContext';
 function ProtectedRoute({ children }) {
   const { token } = useAuth();
   const location = useLocation();
-  return token && token.expiresAt > Date.now()
+  return token
     ? children
     : <Navigate to="/login" state={{ from: location.pathname }} replace />;
 }

@@ -1,25 +1,22 @@
 import { useEffect, useState } from 'react';
 
 export default function useAsync(asyncFn) {
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [result, setResult] = useState(null);
   useEffect(() => {
     let active = true;
-    setLoading(true);
-    setError(null);
     async function load() {
       try {
-        const result = await asyncFn();
-        if (active) setData(result);
-      } catch (err) {
-        if (active) setError(err);
-      } finally {
-        if (active) setLoading(false);
+        const data = await asyncFn();
+        if (active) setResult({ fn: asyncFn, data, error: null });
+      } catch (error) {
+        if (active) setResult({ fn: asyncFn, data: null, error });
       }
     }
     load();
     return () => { active = false; };
   }, [asyncFn]);
-  return { data, loading, error };
+  // A new function means a new request, so its loading state is derived immediately.
+  return result?.fn === asyncFn
+    ? { data: result.data, loading: false, error: result.error }
+    : { data: null, loading: true, error: null };
 }
