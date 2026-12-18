@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskBoard | Plan your day</title>
+  <link rel="stylesheet" href="assets/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand navbar-light container" aria-label="Main navigation">
+      <a class="navbar-brand" href="index.html"><span class="brand-mark">✓</span> TaskBoard</a>
+      <ul class="navbar-nav ms-auto flex-wrap">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="add.html">Add Task</a></li>
+        <li class="nav-item"><a class="nav-link" href="service-test.html">Service Tests</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR STUDY, ORGANIZED</p>
+        <h1 id="hero-title">Make time for what matters.</h1>
+        <p>Turn busy days into manageable plans. Keep track of assignments, set priorities and celebrate your progress.</p>
+        <a class="btn btn-primary btn-lg" href="add.html">Start planning</a>
+        <a class="btn btn-outline-primary btn-lg" href="http://localhost:5173/">React dashboard</a>
+      </div>
+      <img class="hero-image" src="assets/planning.png" alt="An illustrated weekly study planner with completed and pending tasks">
+    </section>
+    <section class="features py-4" aria-labelledby="features-title">
+      <h2 id="features-title">A smarter way to study</h2>
+      <div class="row g-4 mt-1">
+        <div class="col-md-4"><article class="card feature-card h-100"><div class="card-body"><span class="feature-icon">＋</span><h3>Create tasks</h3><p>Break assignments into small, actionable steps.</p></div></article></div>
+        <div class="col-md-4"><article class="card feature-card h-100"><div class="card-body"><span class="feature-icon">↗</span><h3>Set priorities</h3><p>Focus on the most important deadlines first.</p></div></article></div>
+        <div class="col-md-4"><article class="card feature-card h-100"><div class="card-body"><span class="feature-icon">✓</span><h3>Track progress</h3><p>Mark finished tasks and see how much you have achieved.</p></div></article></div>
+      </div>
+    </section>
+  </main>
+  <footer class="container site-footer">TaskBoard · Full Stack Development Lab 03</footer>
+  <script type="module">
+    import { runExamples } from './tasks.js';
+    runExamples();
+  </script>
+</body>
+</html>
